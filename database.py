@@ -30,12 +30,41 @@ class Database:
             )
             conn.execute(
                 """
+                CREATE TABLE IF NOT EXISTS users (
+                    user_id INTEGER PRIMARY KEY,
+                    username TEXT,
+                    full_name TEXT,
+                    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+            )
+            conn.execute(
+                """
                 CREATE TABLE IF NOT EXISTS consultation_requests (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     user_id INTEGER NOT NULL,
                     username TEXT,
                     full_name TEXT NOT NULL,
                     phone TEXT NOT NULL,
+                    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+            )
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS applications (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    username TEXT,
+                    student_name TEXT NOT NULL,
+                    phone TEXT NOT NULL,
+                    age_or_grade TEXT NOT NULL,
+                    preferred_time TEXT NOT NULL,
+                    courses TEXT NOT NULL,
+                    course_count INTEGER NOT NULL DEFAULT 1,
+                    price_uzs INTEGER NOT NULL DEFAULT 0,
+                    status TEXT NOT NULL DEFAULT 'new',
+                    admin_note TEXT,
                     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
                 )
                 """
